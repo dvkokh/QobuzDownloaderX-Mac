@@ -2,12 +2,12 @@
 
 [English](README.md) | **Русский**
 
-Нативный порт 0.4.0 проекта [ImAiiR/QobuzDownloaderX](https://github.com/ImAiiR/QobuzDownloaderX), основанный на ревизии `5d03043c91c7d84820dd318fafca5a30b861d070`, с переносом функций [orbittwz/qbdLX v1.4.2](https://github.com/orbittwz/qbdLX/releases/tag/v1.4.2). Полное сравнение: [FORK_COMPARISON.md](FORK_COMPARISON.md). Интерфейс Windows Forms, .NET Framework 4.8 и Win32 не работают нативно в macOS, поэтому macOS-версия написана отдельно на Swift / SwiftUI. Windows-исходники и их ресурсы остаются в upstream-проекте и сохраняют собственные условия.
+Нативный порт 0.4.1 проекта [ImAiiR/QobuzDownloaderX](https://github.com/ImAiiR/QobuzDownloaderX), основанный на ревизии `5d03043c91c7d84820dd318fafca5a30b861d070`, с переносом функций [orbittwz/qbdLX v1.4.2](https://github.com/orbittwz/qbdLX/releases/tag/v1.4.2). Полное сравнение: [FORK_COMPARISON.md](FORK_COMPARISON.md). Интерфейс Windows Forms, .NET Framework 4.8 и Win32 не работают нативно в macOS, поэтому macOS-версия написана отдельно на Swift / SwiftUI. Windows-исходники и их ресурсы остаются в upstream-проекте и сохраняют собственные условия.
 
 ## Запуск
 
 - macOS 14 Sonoma или новее, Mac с Apple Silicon (M1 и новее).
-- Готовый архив: [Release/QobuzDownloaderX-macOS-arm64.zip](Release/QobuzDownloaderX-macOS-arm64.zip) (внутри приложение и `Launch QobuzDownloaderX.command` для первого запуска). Контрольные суммы: [Release/SHA256SUMS.txt](Release/SHA256SUMS.txt).
+- Готовый архив: [Release/QobuzDownloaderX-macOS-arm64.zip](Release/QobuzDownloaderX-macOS-arm64.zip) (внутри приложение и `Launch QobuzDownloaderX.command` для первого запуска). DMG: [Release/QobuzDownloaderX-macOS-arm64-0.4.1.dmg](Release/QobuzDownloaderX-macOS-arm64-0.4.1.dmg). Контрольные суммы: [Release/SHA256SUMS.txt](Release/SHA256SUMS.txt).
 - Собранное из исходников приложение: `dist/QobuzDownloaderX.app`.
 - Перенесите `.app` в «Программы» либо запустите прямо из `dist`.
 - Нажмите «Войти»: откроется страница Qobuz. Введите email/пароль на сайте; после входа сессия будет получена автоматически. Альтернативный режим — токен. Для токена App ID / App Secret определяются из веб-плеера либо задаются вручную.

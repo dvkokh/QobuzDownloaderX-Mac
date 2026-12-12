@@ -55,16 +55,19 @@ The application downloads music from [Qobuz](https://www.qobuz.com/) using your 
 
 ## Install a prebuilt build
 
-**Current version: 0.4.0.** The `Release/` directory contains a ready-to-use archive:
+**Current version: 0.4.1.** The `Release/` directory contains a ready-to-use archive:
 
 - [Download QobuzDownloaderX-macOS-arm64.zip](Release/QobuzDownloaderX-macOS-arm64.zip)
+- [Download QobuzDownloaderX-macOS-arm64-0.4.1.dmg](Release/QobuzDownloaderX-macOS-arm64-0.4.1.dmg)
 - [SHA-256 checksums](Release/SHA256SUMS.txt)
 
-The same archive can be attached to a GitHub Release.
+The same files can be attached to a GitHub Release.
 
 1. Download and unzip the archive. You get `QobuzDownloaderX.app` and `Launch QobuzDownloaderX.command`.
 2. Run `Launch QobuzDownloaderX.command` **once**. It removes the quarantine attribute, re-signs the app ad-hoc if necessary, and opens it.
 3. Move `QobuzDownloaderX.app` to `/Applications` if desired.
+
+Alternatively, open the DMG, drag `QobuzDownloaderX.app` to **Applications**, run `Launch Fix` once, and open the app.
 
 If Gatekeeper blocks the `.command` file, right-click it and choose **Open**, or run:
 

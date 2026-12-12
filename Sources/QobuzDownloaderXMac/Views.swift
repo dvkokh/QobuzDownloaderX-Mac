@@ -1132,7 +1132,7 @@ struct PreferencesView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }.disabled(store.isRunning || store.isResolving)
                 Section("О приложении") {
-                    LabeledContent("Версия", value: "0.4.0 · macOS arm64")
+                    LabeledContent("Версия", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev") · macOS arm64")
                     LabeledContent("Ссылка для браузера", value: "qbdLX://add?url=<ссылка Qobuz>")
                     Text("This application uses the Qobuz API but is not certified by Qobuz.").font(.caption).foregroundStyle(.secondary)
                 }
