@@ -25,25 +25,55 @@ enum SystemIntegration {
     static func updateDock(remaining: Int, progress: Double?) {
         let tile = NSApplication.shared.dockTile
         tile.badgeLabel = remaining > 0 ? "\(remaining)" : nil
-        let identifier = NSUserInterfaceItemIdentifier("dockProgress")
+
         if let progress {
-            if tile.contentView == nil {
-                let view = NSView(frame: NSRect(x: 0, y: 0, width: 128, height: 128))
-                let bar = NSProgressIndicator(frame: NSRect(x: 14, y: 10, width: 100, height: 12))
-                bar.style = .bar
-                bar.isIndeterminate = false
-                bar.minValue = 0
-                bar.maxValue = 100
-                bar.identifier = identifier
-                view.addSubview(bar)
+            let view: DockProgressView
+            if let existing = tile.contentView as? DockProgressView {
+                view = existing
+            } else {
+                view = DockProgressView(frame: NSRect(x: 0, y: 0, width: 128, height: 128))
                 tile.contentView = view
             }
-            if let bar = tile.contentView?.subviews.first(where: { $0.identifier == identifier }) as? NSProgressIndicator {
-                bar.doubleValue = min(100, max(0, progress * 100))
-            }
-        } else if tile.contentView != nil {
+            view.progress = progress
+        } else if tile.contentView is DockProgressView {
+            // Restore the normal Dock icon as soon as no download is running.
             tile.contentView = nil
         }
         tile.display()
+    }
+}
+
+/// A custom Dock tile view must draw the application icon itself: assigning any
+/// `contentView` replaces the icon, so a bare progress indicator makes the icon
+/// disappear while a download is active.
+@MainActor
+final class DockProgressView: NSView {
+    var progress: Double = 0 {
+        didSet { needsDisplay = true }
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+
+        let icon = NSApplication.shared.applicationIconImage
+            ?? NSImage(named: NSImage.applicationIconName)
+        icon?.draw(in: bounds)
+
+        let barHeight = bounds.height * 0.075
+        let inset = bounds.width * 0.11
+        let track = NSRect(x: inset, y: bounds.height * 0.07,
+                           width: bounds.width - inset * 2, height: barHeight)
+        let radius = barHeight / 2
+
+        NSColor.black.withAlphaComponent(0.55).setFill()
+        NSBezierPath(roundedRect: track, xRadius: radius, yRadius: radius).fill()
+
+        let fraction = min(1, max(0, progress))
+        guard fraction > 0 else { return }
+
+        var fill = track
+        fill.size.width = max(barHeight, track.width * fraction)
+        NSColor.controlAccentColor.setFill()
+        NSBezierPath(roundedRect: fill, xRadius: radius, yRadius: radius).fill()
     }
 }
