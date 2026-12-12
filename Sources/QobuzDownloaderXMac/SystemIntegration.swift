@@ -59,14 +59,20 @@ final class DockProgressView: NSView {
             ?? NSImage(named: NSImage.applicationIconName)
         icon?.draw(in: bounds)
 
-        let barHeight = bounds.height * 0.075
-        let inset = bounds.width * 0.11
-        let track = NSRect(x: inset, y: bounds.height * 0.07,
+        let barHeight = bounds.height * 0.07
+        let inset = bounds.width * 0.13
+        let track = NSRect(x: inset, y: bounds.height * 0.13,
                            width: bounds.width - inset * 2, height: barHeight)
         let radius = barHeight / 2
 
-        NSColor.black.withAlphaComponent(0.55).setFill()
-        NSBezierPath(roundedRect: track, xRadius: radius, yRadius: radius).fill()
+        // A light track keeps the bar readable on the black app icon, while the
+        // outline keeps it visible if the artwork is ever changed to a light one.
+        let trackPath = NSBezierPath(roundedRect: track, xRadius: radius, yRadius: radius)
+        NSColor.white.withAlphaComponent(0.30).setFill()
+        trackPath.fill()
+        NSColor.black.withAlphaComponent(0.25).setStroke()
+        trackPath.lineWidth = 1
+        trackPath.stroke()
 
         let fraction = min(1, max(0, progress))
         guard fraction > 0 else { return }

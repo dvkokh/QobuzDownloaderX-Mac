@@ -27,11 +27,12 @@ struct DockProgressTests {
         #expect(center.alphaComponent > 0.9)
 
         // The bar is drawn near the bottom edge. Bitmap row order is not
-        // guaranteed, so probe both edges and require at least one dark row.
-        let nearBottom = try rgb(bitmap, x: bitmap.pixelsWide * 3 / 4, y: bitmap.pixelsHigh / 10)
-        let nearTop = try rgb(bitmap, x: bitmap.pixelsWide * 3 / 4, y: bitmap.pixelsHigh * 9 / 10)
-        let barBrightness = min(maxComponent(nearBottom), maxComponent(nearTop))
-        #expect(barBrightness < maxComponent(center) * 0.8)
+        // guaranteed, so probe both edges and require one row to differ from
+        // the plain icon.
+        let nearBottom = try rgb(bitmap, x: bitmap.pixelsWide * 3 / 4, y: bitmap.pixelsHigh * 165 / 1000)
+        let nearTop = try rgb(bitmap, x: bitmap.pixelsWide * 3 / 4, y: bitmap.pixelsHigh * 835 / 1000)
+        let difference = max(colorDistance(nearBottom, center), colorDistance(nearTop, center))
+        #expect(difference > 0.1)
     }
 
     private func rgb(_ bitmap: NSBitmapImageRep, x: Int, y: Int) throws -> NSColor {
@@ -39,7 +40,9 @@ struct DockProgressTests {
         return try #require(color.usingColorSpace(.deviceRGB))
     }
 
-    private func maxComponent(_ color: NSColor) -> CGFloat {
-        max(color.redComponent, max(color.greenComponent, color.blueComponent))
+    private func colorDistance(_ lhs: NSColor, _ rhs: NSColor) -> CGFloat {
+        abs(lhs.redComponent - rhs.redComponent)
+            + abs(lhs.greenComponent - rhs.greenComponent)
+            + abs(lhs.blueComponent - rhs.blueComponent)
     }
 }

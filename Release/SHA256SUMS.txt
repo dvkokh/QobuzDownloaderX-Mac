@@ -1,1 +1,1 @@
-c2d0907165d694c478f44bbd3f0e3c0bfdba54048f31791df73bdf5843a54a20  QobuzDownloaderX-macOS-arm64.zip
+26c0a55bff0796aab9f8ec09163785e4b5df3b44406ba5095054b86a40258c33  QobuzDownloaderX-macOS-arm64.zip
