@@ -45,7 +45,7 @@
 Нужны Apple Command Line Tools / Xcode и Swift 6+. Внешних зависимостей Swift Package Manager нет.
 
 ```bash
-git clone https://github.com/<your-account>/QobuzDownloaderX-Mac.git
+git clone https://github.com/dvkokh/QobuzDownloaderX-Mac.git
 cd QobuzDownloaderX-Mac
 
 bash scripts/test.sh

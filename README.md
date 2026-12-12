@@ -84,7 +84,7 @@ The build is ad-hoc signed and **not notarized**. Gatekeeper may require the one
 ## Build from source
 
 ```bash
-git clone https://github.com/<your-account>/QobuzDownloaderX-Mac.git
+git clone https://github.com/dvkokh/QobuzDownloaderX-Mac.git
 cd QobuzDownloaderX-Mac
 
 bash scripts/test.sh
